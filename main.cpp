@@ -1,48 +1,48 @@
-#include <cstdlib>
+ï»¿#include <cstdlib>
 #include <cmath>
 
-// •â•ƒ‰ƒCƒuƒ‰ƒŠ
+// è£œåŠ©ãƒ©ã‚¤ãƒ–ãƒ©ãƒª
 #include "Gg.h"
 using namespace gg;
 
-// ’¸“_ƒf[ƒ^
-static const int pointn = 20;                               // “_‚Ì”
-static const GLfloat pointSize = 5.0f;                      // “_‚Ì‘å‚«‚³
-static const GLfloat point0[] = { -0.9f,  0.0f,  0.0f };    // n“_‚ÌˆÊ’u
-static const GLfloat point1[] = {  0.9f,  0.0f,  0.0f };    // I“_‚ÌˆÊ’u
+// é ‚ç‚¹ãƒ‡ãƒ¼ã‚¿
+static const int pointn = 20;                               // ç‚¹ã®æ•°
+static const GLfloat pointSize = 5.0f;                      // ç‚¹ã®å¤§ãã•
+static const GLfloat point0[] = { -0.9f,  0.0f,  0.0f };    // å§‹ç‚¹ã®ä½ç½®
+static const GLfloat point1[] = {  0.9f,  0.0f,  0.0f };    // çµ‚ç‚¹ã®ä½ç½®
 
-// “_ƒf[ƒ^
+// ç‚¹ãƒ‡ãƒ¼ã‚¿
 static class PointBuffer
 {
-  // ’¸“_ƒoƒbƒtƒ@ƒIƒuƒWƒFƒNƒg
+  // é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
   GgBuffer<GLfloat[4]> position;
 
-  // ƒf[ƒ^‚ÌQÆ—p‚Ég‚¤ƒeƒNƒXƒ`ƒƒƒoƒbƒtƒ@ƒIƒuƒWƒFƒNƒg
+  // ãƒ‡ãƒ¼ã‚¿ã®å‚ç…§ç”¨ã«ä½¿ã†ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒãƒƒãƒ•ã‚¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
   GgBuffer<GLfloat[4]> table;
 
-  // ƒeƒNƒXƒ`ƒƒƒoƒbƒtƒ@ƒIƒuƒWƒFƒNƒg‚ğQÆ‚·‚éƒeƒNƒXƒ`ƒƒ
+  // ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒãƒƒãƒ•ã‚¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’å‚ç…§ã™ã‚‹ãƒ†ã‚¯ã‚¹ãƒãƒ£
   GLuint tex;
 
 public:
   
-  // ƒfƒXƒgƒ‰ƒNƒ^
+  // ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
   ~PointBuffer(void) {}
   
-  // ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-  //    n: ’¸“_”, pos: ’¸“_‚ÌˆÊ’u
+  // ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+  //    n: é ‚ç‚¹æ•°, pos: é ‚ç‚¹ã®ä½ç½®
   PointBuffer(unsigned int n)
   {
-    // ’¸“_ƒoƒbƒtƒ@ƒIƒuƒWƒFƒNƒg‚Ìƒƒ‚ƒŠ‚ğŠm•Û‚·‚é
+    // é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ãƒ¡ãƒ¢ãƒªã‚’ç¢ºä¿ã™ã‚‹
     position.load(GL_ARRAY_BUFFER, n, 0, GL_DYNAMIC_COPY);
 
-    // ì¬‚µ‚½’¸“_ƒoƒbƒtƒ@ƒIƒuƒWƒFƒNƒg‚É‰Šú’l‚ğİ’è‚·‚é
+    // ä½œæˆã—ãŸé ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«åˆæœŸå€¤ã‚’è¨­å®šã™ã‚‹
     GLfloat (*p)[4] = (GLfloat (*)[4])glMapBuffer(GL_ARRAY_BUFFER, GL_WRITE_ONLY);
-    // Å‰‚Ì“_
+    // æœ€åˆã®ç‚¹
     p[0][0] = point0[0];
     p[0][1] = point0[1];
     p[0][2] = point0[2];
     p[0][3] = 0.0f;
-    // ’†ŠÔ‚Ì“_
+    // ä¸­é–“ã®ç‚¹
     for (unsigned int i = 1; i < n - 1; ++i)
     {
       GLfloat t = (GLfloat)i / (GLfloat)(pointn - 1);
@@ -52,7 +52,7 @@ public:
       p[i][2] = point0[2] * (1.0f - t) + point1[2] * t;
       p[i][3] = 1.0f;
     }
-    // ÅŒã‚Ì“_
+    // æœ€å¾Œã®ç‚¹
     p[n - 1][0] = point1[0];
     p[n - 1][1] = point1[1];
     p[n - 1][2] = point1[2];
@@ -61,10 +61,10 @@ public:
     glUnmapBuffer(GL_ARRAY_BUFFER);
     glBindBuffer(GL_ARRAY_BUFFER, 0);
     
-    // ƒf[ƒ^‚ÌQÆ—p‚Ég‚¤ƒeƒNƒXƒ`ƒƒƒoƒbƒtƒ@ƒIƒuƒWƒFƒNƒg‚Ìƒƒ‚ƒŠ‚ğŠm•Û‚·‚é
+    // ãƒ‡ãƒ¼ã‚¿ã®å‚ç…§ç”¨ã«ä½¿ã†ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒãƒƒãƒ•ã‚¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ãƒ¡ãƒ¢ãƒªã‚’ç¢ºä¿ã™ã‚‹
     table.load(GL_TEXTURE_BUFFER, n, 0, GL_DYNAMIC_COPY);
 
-    // ƒeƒNƒXƒ`ƒƒƒoƒbƒtƒ@ƒIƒuƒWƒFƒNƒg‚ğQÆ‚·‚éƒeƒNƒXƒ`ƒƒ‚ğì¬‚·‚é
+    // ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒãƒƒãƒ•ã‚¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’å‚ç…§ã™ã‚‹ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ä½œæˆã™ã‚‹
     glActiveTexture(GL_TEXTURE0);
     glGenTextures(1, &tex);
     glBindTexture(GL_TEXTURE_BUFFER, tex);
@@ -72,7 +72,7 @@ public:
     glBindTexture(GL_TEXTURE_BUFFER, 0);
   }
 
-  // •`‰æ
+  // æç”»
   void draw(GLint pvLoc, GLenum mode)
   {
     glBindBuffer(GL_ARRAY_BUFFER, position.buf());
@@ -82,7 +82,7 @@ public:
     glDisableVertexAttribArray(pvLoc);
   }
 
-  // ƒoƒbƒtƒ@’†‚Ì“_‚©‚ç (x, y) ‚É‹ß‚¢‚à‚Ì‚ğ’T‚·
+  // ãƒãƒƒãƒ•ã‚¡ä¸­ã®ç‚¹ã‹ã‚‰ (x, y) ã«è¿‘ã„ã‚‚ã®ã‚’æ¢ã™
   int pick(GLfloat x, GLfloat y, GLfloat dx, GLfloat dy) const
   {
     glBindBuffer(GL_ARRAY_BUFFER, position.buf());
@@ -99,7 +99,7 @@ public:
     return -1;
   }
   
-  // ƒoƒbƒtƒ@’†‚Ì i ”Ô–Ú‚Ì“_‚ÌˆÊ’u‚ğ (x, y) ‚Éİ’è‚·‚é
+  // ãƒãƒƒãƒ•ã‚¡ä¸­ã® i ç•ªç›®ã®ç‚¹ã®ä½ç½®ã‚’ (x, y) ã«è¨­å®šã™ã‚‹
   void move(int i, GLfloat x, GLfloat y, GLfloat value) const
   {
     glBindBuffer(GL_ARRAY_BUFFER, position.buf());
@@ -107,62 +107,62 @@ public:
     glBufferSubData(GL_ARRAY_BUFFER, sizeof (GLfloat[4]) * i, sizeof p, p);
   }
 
-  // ŒvZ‚ÌÀs
+  // è¨ˆç®—ã®å®Ÿè¡Œ
   void calculate(unsigned int loop = 1)
   {
     for (unsigned int i = 0; i < loop; ++i)
     {
-      // ’¸“_ƒoƒbƒtƒ@ƒIƒuƒWƒFƒNƒg‚ÆƒeƒNƒXƒ`ƒƒƒoƒbƒtƒ@ƒIƒuƒWƒFƒNƒg‚ğŒ‹‡‚·‚é
+      // é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¨ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒãƒƒãƒ•ã‚¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’çµåˆã™ã‚‹
       glBindBuffer(GL_ARRAY_BUFFER, position.buf());
       glBindBuffer(GL_TEXTURE_BUFFER, table.buf());
 
-      // ’¸“_ƒoƒbƒtƒ@ƒIƒuƒWƒFƒNƒg‚©‚çƒeƒNƒXƒ`ƒƒƒIƒuƒWƒFƒNƒg‚ÉƒRƒs[‚·‚é
+      // é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‹ã‚‰ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«ã‚³ãƒ”ãƒ¼ã™ã‚‹
       glCopyBufferSubData(GL_ARRAY_BUFFER, GL_TEXTURE_BUFFER, 0, 0, sizeof (GLfloat[4]) * position.num());
 
-      // ’¸“_ƒoƒbƒtƒ@ƒIƒuƒWƒFƒNƒg‚ÆƒeƒNƒXƒ`ƒƒƒoƒbƒtƒ@ƒIƒuƒWƒFƒNƒg‚ğ‰ğ•ú‚·‚é
+      // é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¨ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒãƒƒãƒ•ã‚¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’è§£æ”¾ã™ã‚‹
       glBindBuffer(GL_TEXTURE_BUFFER, 0);
       glBindBuffer(GL_ARRAY_BUFFER, 0);
 
-      // ’¸“_ƒoƒbƒtƒ@ƒIƒuƒWƒFƒNƒg‚ğ position ‚Ìƒ^[ƒQƒbƒg‚Æ‚µ‚Äw’è‚·‚é
+      // é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ position ã®ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã¨ã—ã¦æŒ‡å®šã™ã‚‹
       glBindBufferBase(GL_TRANSFORM_FEEDBACK_BUFFER, 0, position.buf());
 
-      // Transform Feedback ŠJn
+      // Transform Feedback é–‹å§‹
       glBeginTransformFeedback(GL_POINTS);
 
-      // ƒeƒNƒXƒ`ƒƒƒoƒbƒtƒ@ƒIƒuƒWƒFƒNƒg‚ÌƒeƒNƒXƒ`ƒƒ‚ğŒ‹‡‚·‚é
+      // ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒãƒƒãƒ•ã‚¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’çµåˆã™ã‚‹
       glBindTexture(GL_TEXTURE_BUFFER, tex);
 
-      // ƒ‰ƒXƒ^ƒ‰ƒCƒU‚ğ~‚ß‚ÄŒvZ‚ğÀs‚·‚é
+      // ãƒ©ã‚¹ã‚¿ãƒ©ã‚¤ã‚¶ã‚’æ­¢ã‚ã¦è¨ˆç®—ã‚’å®Ÿè¡Œã™ã‚‹
       glEnable(GL_RASTERIZER_DISCARD);
       glDrawArrays(GL_POINTS, 0, position.num());
       glDisable(GL_RASTERIZER_DISCARD);
 
-      // Transform Feedback I—¹
+      // Transform Feedback çµ‚äº†
       glEndTransformFeedback();
 
-      // ƒeƒNƒXƒ`ƒƒƒoƒbƒtƒ@ƒIƒuƒWƒFƒNƒg‚ÌƒeƒNƒXƒ`ƒƒ‚ğ‰ğœ‚·‚é
+      // ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒãƒƒãƒ•ã‚¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’è§£é™¤ã™ã‚‹
       glBindTexture(GL_TEXTURE_BUFFER, 0);
     }
   }
 
-} *pointBuffer = 0;                           // ’¸“_ƒoƒbƒtƒ@ƒIƒuƒWƒFƒNƒg
+} *pointBuffer = 0;                           // é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 
-// ƒVƒF[ƒ_
+// ã‚·ã‚§ãƒ¼ãƒ€
 static class PointShader
   : public GgShader
 {
-  // attribute •Ï”‚ÌêŠ
+  // attribute å¤‰æ•°ã®å ´æ‰€
   GLint positionLoc;
   
-  // uniform •Ï”‚ÌêŠ
+  // uniform å¤‰æ•°ã®å ´æ‰€
   GLint colorLoc;
 
 public:
 
-  // ƒfƒXƒgƒ‰ƒNƒ^
+  // ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
   ~PointShader(void) {}
   
-  // ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+  // ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
   PointShader(
     const char *vert = "point.vert",
     const char *frag = "point.frag",
@@ -177,13 +177,13 @@ public:
     glBindFragDataLocation(getProgram(), 0, fragcolor);
   }
   
-  // F‚ğİ’è‚·‚é
+  // è‰²ã‚’è¨­å®šã™ã‚‹
   void setColor(GLfloat r, GLfloat g, GLfloat b, GLfloat a = 1.0f) const
   {
     glUniform4f(colorLoc, r, g, b, a);
   }
   
-  // attribute •Ï” pos ‚ÌêŠ‚ğ“¾‚é
+  // attribute å¤‰æ•° pos ã®å ´æ‰€ã‚’å¾—ã‚‹
   GLint getPositionLoc(void) const
   {
     return positionLoc;
@@ -194,15 +194,15 @@ public:
 static class ForceShader
   : public GgShader
 {
-  // uniform •Ï”‚ÌêŠ
+  // uniform å¤‰æ•°ã®å ´æ‰€
   GLint tableLoc;
 
 public:
 
-  // ƒfƒXƒgƒ‰ƒNƒ^
+  // ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
   ~ForceShader(void) {}
   
-  // ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+  // ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
   ForceShader(
     const char *vert = "force.vert",
     const char *position = "position",
@@ -215,7 +215,7 @@ public:
     tableLoc = glGetUniformLocation(getProgram(), table);
   }
 
-  // ƒvƒƒOƒ‰ƒ€ƒIƒuƒWƒFƒNƒg‚ğg—p‚·‚é
+  // ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ä½¿ç”¨ã™ã‚‹
   void use(void) const
   {
       GgShader::use();
@@ -224,51 +224,51 @@ public:
     
 } *forceShader = 0;
 
-// Œãn––
+// å¾Œå§‹æœ«
 static void cleanup(void)
 {
-  // ’¸“_ƒoƒbƒtƒ@ƒIƒuƒWƒFƒNƒg‚ğíœ‚·‚é
+  // é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’å‰Šé™¤ã™ã‚‹
   delete pointBuffer;
   
-  // ƒvƒƒOƒ‰ƒ€ƒIƒuƒWƒFƒNƒg‚ğíœ‚·‚é
+  // ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’å‰Šé™¤ã™ã‚‹
   delete pointShader;
   
-  // —Í‚ÌŒvZ—p‚ÌƒVƒF[ƒ_‚ğíœ‚·‚é
+  // åŠ›ã®è¨ˆç®—ç”¨ã®ã‚·ã‚§ãƒ¼ãƒ€ã‚’å‰Šé™¤ã™ã‚‹
   delete forceShader;
 }
 
-// ‰Šú‰»ˆ—
+// åˆæœŸåŒ–å‡¦ç†
 static void init(void)
 {
-  // ƒQ[ƒ€ƒOƒ‰ƒtƒBƒbƒNƒX“Á˜_‚Ì“s‡‚É‚à‚Æ‚Ã‚­‰Šú‰»
+  // ã‚²ãƒ¼ãƒ ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¹ç‰¹è«–ã®éƒ½åˆã«ã‚‚ã¨ã¥ãåˆæœŸåŒ–
   ggInit();
   
-  // ’¸“_ƒoƒbƒtƒ@ƒIƒuƒWƒFƒNƒg‚ğì¬‚·‚é
+  // é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ä½œæˆã™ã‚‹
   pointBuffer = new PointBuffer(pointn);
   
-  // ƒvƒƒOƒ‰ƒ€ƒIƒuƒWƒFƒNƒgiƒVƒF[ƒ_j‚ğì¬‚·‚é
+  // ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆï¼ˆã‚·ã‚§ãƒ¼ãƒ€ï¼‰ã‚’ä½œæˆã™ã‚‹
   pointShader = new PointShader();
   
-  // —Í‚ÌŒvZ—p‚ÌƒVƒF[ƒ_‚ğì¬‚·‚é
+  // åŠ›ã®è¨ˆç®—ç”¨ã®ã‚·ã‚§ãƒ¼ãƒ€ã‚’ä½œæˆã™ã‚‹
   forceShader = new ForceShader();
 
-  // OpenGL ‚Ì‰Šúİ’è
+  // OpenGL ã®åˆæœŸè¨­å®š
   glClearColor(1.0, 1.0, 1.0, 1.0);
   
-  // Œãn––
+  // å¾Œå§‹æœ«
   atexit(cleanup);
 }
 
-// ƒAƒjƒ[ƒVƒ‡ƒ“’†‚©”Û‚©
+// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ä¸­ã‹å¦ã‹
 static bool animate = false;
 
-// ‰æ–Ê‚É}Œ`‚ğ•`‰æ‚·‚é
+// ç”»é¢ã«å›³å½¢ã‚’æç”»ã™ã‚‹
 static void display(void)
 {
-  // ‰æ–ÊƒNƒŠƒA
+  // ç”»é¢ã‚¯ãƒªã‚¢
   glClear(GL_COLOR_BUFFER_BIT);
   
-  // “_‚Ì•`‰æ
+  // ç‚¹ã®æç”»
   pointShader->use();
   pointShader->setColor(0.0f, 0.0f, 0.0f);
   pointBuffer->draw(pointShader->getPositionLoc(), GL_LINE_STRIP);
@@ -276,48 +276,48 @@ static void display(void)
   glPointSize(pointSize);
   pointBuffer->draw(pointShader->getPositionLoc(), GL_POINTS);
 
-  // ŒvZ‚ÌÀs
+  // è¨ˆç®—ã®å®Ÿè¡Œ
   if (animate)
   {
     forceShader->use();
     pointBuffer->calculate(10);
   }
 
-  // ƒ_ƒuƒ‹ƒoƒbƒtƒ@ƒŠƒ“ƒO
+  // ãƒ€ãƒ–ãƒ«ãƒãƒƒãƒ•ã‚¡ãƒªãƒ³ã‚°
   glutSwapBuffers();
 }
 
-// ƒEƒBƒ“ƒhƒE‚Ì’†SˆÊ’u
+// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ä¸­å¿ƒä½ç½®
 static GLfloat cx, cy;
 
-// ƒEƒBƒ“ƒhƒE‚ÌƒI[ƒvƒ“EƒŠƒTƒCƒY‚Ìˆ—
+// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ã‚ªãƒ¼ãƒ—ãƒ³ãƒ»ãƒªã‚µã‚¤ã‚ºæ™‚ã®å‡¦ç†
 static void resize(int w, int h)
 {
-  // ƒEƒBƒ“ƒhƒE‘S‘Ì‚ğƒrƒ…[ƒ|[ƒgi•\¦—Ìˆæj‚É‚·‚é
+  // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦å…¨ä½“ã‚’ãƒ“ãƒ¥ãƒ¼ãƒãƒ¼ãƒˆï¼ˆè¡¨ç¤ºé ˜åŸŸï¼‰ã«ã™ã‚‹
   glViewport(0, 0, w, h);
   
-  // ƒEƒBƒ“ƒhƒE‚Ì•‚Æ‚‚³‚ğŠo‚¦‚Ä‚¨‚­
+  // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®å¹…ã¨é«˜ã•ã‚’è¦šãˆã¦ãŠã
   cx = w * 0.5f;
   cy = h * 0.5f;
 }
 
-// ‰Ÿ‚³‚ê‚½ƒ}ƒEƒXƒ{ƒ^ƒ“
+// æŠ¼ã•ã‚ŒãŸãƒã‚¦ã‚¹ãƒœã‚¿ãƒ³
 static int pressed = -1;
 
-// ƒhƒ‰ƒbƒO‚³‚ê‚Ä‚¢‚é“_
+// ãƒ‰ãƒ©ãƒƒã‚°ã•ã‚Œã¦ã„ã‚‹ç‚¹
 static int hit = -1;
 
-// ‰½‚à‚·‚é‚±‚Æ‚ª‚È‚­‚È‚Á‚½‚Ìˆ—
+// ä½•ã‚‚ã™ã‚‹ã“ã¨ãŒãªããªã£ãŸæ™‚ã®å‡¦ç†
 static void idle(void)
 {
-  // ‰æ–Ê‚ÌÄ•`‰æ‚ğs‚¤
+  // ç”»é¢ã®å†æç”»ã‚’è¡Œã†
   glutPostRedisplay();
 }
 
-// ƒ}ƒEƒX‚Ìƒ{ƒ^ƒ“‚ğ‰Ÿ‚µ‚½‚Æ‚«‚Ìˆ—
+// ãƒã‚¦ã‚¹ã®ãƒœã‚¿ãƒ³ã‚’æŠ¼ã—ãŸã¨ãã®å‡¦ç†
 static void mouse(int button, int state, int x, int y)
 {
-  // ‰Ÿ‚³‚ê‚½ƒ{ƒ^ƒ“‚ğŠo‚¦‚Ä‚¨‚­
+  // æŠ¼ã•ã‚ŒãŸãƒœã‚¿ãƒ³ã‚’è¦šãˆã¦ãŠã
   pressed = button;
   
   switch (button)
@@ -325,13 +325,13 @@ static void mouse(int button, int state, int x, int y)
   case GLUT_LEFT_BUTTON:
     if (state == GLUT_DOWN)
     {
-      // ¶ƒ{ƒ^ƒ“‚ğ‰Ÿ‚µ‚½‚Æ‚«‚Ìˆ—
+      // å·¦ãƒœã‚¿ãƒ³ã‚’æŠ¼ã—ãŸã¨ãã®å‡¦ç†
       hit = pointBuffer->pick((GLfloat)x / cx - 1.0f, 1.0f - (GLfloat)y / cy, pointSize / cx, pointSize / cy);
       if (!animate && hit >= 0) glutIdleFunc(idle);
     }
     else
     {
-      // ¶ƒ{ƒ^ƒ“‚ğ—£‚µ‚½‚Æ‚«‚Ìˆ—
+      // å·¦ãƒœã‚¿ãƒ³ã‚’é›¢ã—ãŸã¨ãã®å‡¦ç†
       pointBuffer->move(hit, (GLfloat)x / cx - 1.0f, 1.0f - (GLfloat)y / cy, 1.0);
       hit = -1;
       if (!animate) glutIdleFunc(0);
@@ -340,21 +340,21 @@ static void mouse(int button, int state, int x, int y)
   case GLUT_MIDDLE_BUTTON:
     if (state == GLUT_DOWN)
     {
-      // ’†ƒ{ƒ^ƒ“‚ğ‰Ÿ‚µ‚½‚Æ‚«‚Ìˆ—
+      // ä¸­ãƒœã‚¿ãƒ³ã‚’æŠ¼ã—ãŸã¨ãã®å‡¦ç†
     }
     else
     {
-      // ’†ƒ{ƒ^ƒ“‚ğ—£‚µ‚½‚Æ‚«‚Ìˆ—
+      // ä¸­ãƒœã‚¿ãƒ³ã‚’é›¢ã—ãŸã¨ãã®å‡¦ç†
     }
     break;
   case GLUT_RIGHT_BUTTON:
     if (state == GLUT_DOWN)
     {
-      // ‰Eƒ{ƒ^ƒ“‚ğ‰Ÿ‚µ‚½‚Æ‚«‚Ìˆ—
+      // å³ãƒœã‚¿ãƒ³ã‚’æŠ¼ã—ãŸã¨ãã®å‡¦ç†
     }
     else
     {
-      // ‰Eƒ{ƒ^ƒ“‚ğ—£‚µ‚½‚Æ‚«‚Ìˆ—
+      // å³ãƒœã‚¿ãƒ³ã‚’é›¢ã—ãŸã¨ãã®å‡¦ç†
     }
     break;
   default:
@@ -362,30 +362,30 @@ static void mouse(int button, int state, int x, int y)
   }
 }
 
-// ƒ}ƒEƒX‚Ìƒhƒ‰ƒbƒO’†‚Ìˆ—
+// ãƒã‚¦ã‚¹ã®ãƒ‰ãƒ©ãƒƒã‚°ä¸­ã®å‡¦ç†
 static void motion(int x, int y)
 {
   switch (pressed)
   {
   case GLUT_LEFT_BUTTON:
-    // ¶ƒ{ƒ^ƒ“‚Åƒhƒ‰ƒbƒO’†‚Ìˆ—
+    // å·¦ãƒœã‚¿ãƒ³ã§ãƒ‰ãƒ©ãƒƒã‚°ä¸­ã®å‡¦ç†
     if (hit >= 0)
     {
       pointBuffer->move(hit, (GLfloat)x / cx - 1.0f, 1.0f - (GLfloat)y / cy, 0.0);
     }
     break;
   case GLUT_MIDDLE_BUTTON:
-    // ’†ƒ{ƒ^ƒ“‚Åƒhƒ‰ƒbƒO’†‚Ìˆ—
+    // ä¸­ãƒœã‚¿ãƒ³ã§ãƒ‰ãƒ©ãƒƒã‚°ä¸­ã®å‡¦ç†
     break;
   case GLUT_RIGHT_BUTTON:
-    // ‰Eƒ{ƒ^ƒ“‚Åƒhƒ‰ƒbƒO’†‚Ìˆ—
+    // å³ãƒœã‚¿ãƒ³ã§ãƒ‰ãƒ©ãƒƒã‚°ä¸­ã®å‡¦ç†
     break;
   default:
     break;
   }
 }
 
-// ƒL[ƒ{[ƒh‚ğƒ^ƒCƒv‚µ‚½‚Æ‚«‚Ìˆ—
+// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã‚’ã‚¿ã‚¤ãƒ—ã—ãŸã¨ãã®å‡¦ç†
 static void keyboard(unsigned char key, int x, int y)
 {
   switch (key) {
@@ -399,14 +399,14 @@ static void keyboard(unsigned char key, int x, int y)
   case '\033':
   case 'q':
   case 'Q':
-    // ESC ƒL[, q, Q ‚ğƒ^ƒCƒv‚µ‚½‚çI—¹‚·‚é
+    // ESC ã‚­ãƒ¼, q, Q ã‚’ã‚¿ã‚¤ãƒ—ã—ãŸã‚‰çµ‚äº†ã™ã‚‹
     exit(0);
   default:
     break;
   }
 }
 
-// ƒƒCƒ“ƒvƒƒOƒ‰ƒ€
+// ãƒ¡ã‚¤ãƒ³ãƒ—ãƒ­ã‚°ãƒ©ãƒ 
 int main(int argc, char *argv[])
 {
   glutInitWindowSize(500, 500);
