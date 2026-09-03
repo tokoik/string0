@@ -6,7 +6,7 @@
 
 本プログラムは、以下のブログ記事の解説のために提供されています。
 
-- [ひものシミュレーション 1](https://tokoik.github.io/blog/2011/11/29/seminar.html)
+- [ひものシミュレーション 1](https://tokoik.github.io/blog/2011-11-29.html)
 
 
 ## 動作環境
