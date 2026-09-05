@@ -31,11 +31,50 @@ source_group("Shader Files" FILES ${SHADER_FILES})
 set(FETCHCONTENT_BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/libs")
 
 if(APPLE)
+  include(FetchContent)
+  FetchContent_Declare(
+    glew
+    GIT_REPOSITORY https://github.com/Perlmint/glew-cmake.git
+    GIT_TAG glew-cmake-2.3.1
+  )
+  set(ONLY_LIBS ON CACHE BOOL "" FORCE)
+  set(BUILD_UTILS OFF CACHE BOOL "" FORCE)
+  FetchContent_MakeAvailable(glew)
+  if(TARGET libglew_static)
+    set_target_properties(libglew_static PROPERTIES INTERFACE_COMPILE_DEFINITIONS "GLEW_STATIC")
+  endif()
+
+  set(ICON_FILE "opengl.icns")
+  add_executable(${PROJECT_NAME} MACOSX_BUNDLE ${SOURCES} ${HEADERS} ${SHADER_FILES} ${ICON_FILE})
+
   find_library(GLUT_LIBRARY GLUT)
   find_library(OPENGL_LIBRARY OpenGL)
 
-  add_executable(${PROJECT_NAME} ${SOURCES} ${HEADERS} ${SHADER_FILES})
-  target_link_libraries(${PROJECT_NAME} PRIVATE ${GLUT_LIBRARY} ${OPENGL_LIBRARY})
+  target_include_directories(${PROJECT_NAME} PRIVATE ${glew_SOURCE_DIR}/include)
+  target_compile_definitions(${PROJECT_NAME} PRIVATE GLEW_STATIC)
+  target_link_libraries(${PROJECT_NAME} PRIVATE libglew_static ${GLUT_LIBRARY} ${OPENGL_LIBRARY})
+
+  set_target_properties(${PROJECT_NAME} PROPERTIES
+    MACOSX_BUNDLE TRUE
+    MACOSX_BUNDLE_GUI_IDENTIFIER "com.yourcompany.${PROJECT_NAME}"
+    MACOSX_BUNDLE_BUNDLE_NAME "${PROJECT_NAME}"
+    MACOSX_BUNDLE_BUNDLE_VERSION "1.0"
+    MACOSX_BUNDLE_SHORT_VERSION_STRING "1.0"
+    MACOSX_BUNDLE_ICON_FILE "${ICON_FILE}"
+    MACOSX_BUNDLE_COPYRIGHT "Copyright (c) 2026 Kohe Tokoi. All rights reserved."
+    XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "com.yourcompany.${PROJECT_NAME}"
+    XCODE_GENERATE_SCHEME ON
+    XCODE_SCHEME_WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+  )
+
+  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Info.plist")
+    set_target_properties(${PROJECT_NAME} PROPERTIES
+      MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/Info.plist"
+    )
+  endif()
+
+  set_source_files_properties(${SHADER_FILES} ${ICON_FILE} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+  set_property(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}" PROPERTY XCODE_GENERATE_SCHEME ON)
 
 elseif(WIN32)
   include(FetchContent)

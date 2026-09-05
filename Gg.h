@@ -1,4 +1,4 @@
-﻿/*
+/*
 ** ゲームグラフィックス特論用補助プログラム
 **
 
@@ -44,6 +44,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #if defined(__APPLE__)
 #  define GL_SILENCE_DEPRECATION
 #  include <GLUT/glut.h>
+#  include <OpenGL/OpenGL.h>
 #else
 #  include <GL/freeglut.h>
 #endif
